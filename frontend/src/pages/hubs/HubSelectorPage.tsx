@@ -21,7 +21,7 @@ export const HubSelectorPage: React.FC = () => {
       description: 'Full access - approves L1-L5',
       icon: 'AM',
       path: '/hub/ap/dashboard',
-      color: 'bg-purple-500',
+      color: 'bg-indigo-600',
       badge: 'Active',
     },
     {
@@ -30,7 +30,7 @@ export const HubSelectorPage: React.FC = () => {
       description: 'Approves ₹25L–₹1Cr - CFO cockpit',
       icon: 'DN',
       path: '/hub/ap/dashboard',
-      color: 'bg-orange-500',
+      color: 'bg-indigo-600',
       badge: 'Active',
     },
     {
@@ -39,7 +39,7 @@ export const HubSelectorPage: React.FC = () => {
       description: 'Approves ₹5L–₹25L',
       icon: 'RP',
       path: '/hub/ap/dashboard',
-      color: 'bg-purple-600',
+      color: 'bg-indigo-600',
       badge: 'Active',
     },
     {
@@ -48,7 +48,7 @@ export const HubSelectorPage: React.FC = () => {
       description: 'Approves ₹50K–₹5L',
       icon: 'SK',
       path: '/hub/ap/dashboard',
-      color: 'bg-blue-500',
+      color: 'bg-indigo-600',
       badge: 'Active',
     },
     {
@@ -57,7 +57,7 @@ export const HubSelectorPage: React.FC = () => {
       description: 'Approves ≤ ₹50K',
       icon: 'LV',
       path: '/hub/ap/dashboard',
-      color: 'bg-teal-500',
+      color: 'bg-indigo-600',
       badge: 'Active',
     },
     {
@@ -66,7 +66,7 @@ export const HubSelectorPage: React.FC = () => {
       description: 'Mailbox ingestion - no approvals',
       icon: 'AT',
       path: '/hub/ap/dashboard',
-      color: 'bg-cyan-500',
+      color: 'bg-indigo-600',
       badge: 'Active',
     },
     {
@@ -75,7 +75,7 @@ export const HubSelectorPage: React.FC = () => {
       description: 'Read-only audit access',
       icon: 'VI',
       path: '/hub/ap/dashboard',
-      color: 'bg-gray-500',
+      color: 'bg-slate-500',
       badge: 'Active',
     },
   ];
@@ -85,7 +85,7 @@ export const HubSelectorPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-6">
@@ -111,7 +111,7 @@ export const HubSelectorPage: React.FC = () => {
             <button
               key={hub.id}
               onClick={() => handleHubClick(hub)}
-              className="group relative bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 p-6 text-left"
+              className="group relative bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200 p-6 text-left"
             >
               {/* Badge */}
               {hub.badge && (
@@ -119,7 +119,7 @@ export const HubSelectorPage: React.FC = () => {
                   <span
                     className={`px-2 py-1 text-xs font-semibold rounded-full ${
                       hub.badge === 'Active'
-                        ? 'bg-green-100 text-green-800'
+                        ? 'bg-emerald-50 text-emerald-700'
                         : 'bg-gray-100 text-gray-600'
                     }`}
                   >
@@ -129,7 +129,7 @@ export const HubSelectorPage: React.FC = () => {
               )}
 
               {/* Icon */}
-              <div className={`${hub.color} w-16 h-16 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+              <div className={`${hub.color} w-16 h-16 rounded-lg flex items-center justify-center mb-4`}>
                 <span className="text-2xl font-bold text-white">{hub.icon}</span>
               </div>
 
@@ -138,7 +138,7 @@ export const HubSelectorPage: React.FC = () => {
               <p className="text-gray-600 text-sm">{hub.description}</p>
 
               {/* Arrow */}
-              <div className="mt-4 flex items-center text-blue-600 group-hover:text-blue-700">
+              <div className="mt-4 flex items-center text-indigo-600 group-hover:text-indigo-700">
                 <span className="text-sm font-medium">Open Hub</span>
                 <svg
                   className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"
@@ -155,21 +155,21 @@ export const HubSelectorPage: React.FC = () => {
 
         {/* Quick Stats */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="text-sm text-gray-600">Total Roles</div>
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Total Roles</div>
             <div className="text-3xl font-bold text-gray-900 mt-2">7</div>
           </div>
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="text-sm text-gray-600">Active Users</div>
-            <div className="text-3xl font-bold text-green-600 mt-2">7</div>
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Active Users</div>
+            <div className="text-3xl font-bold text-gray-900 mt-2">7</div>
           </div>
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="text-sm text-gray-600">Approval Levels</div>
-            <div className="text-3xl font-bold text-blue-600 mt-2">6</div>
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Approval Levels</div>
+            <div className="text-3xl font-bold text-gray-900 mt-2">6</div>
           </div>
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="text-sm text-gray-600">Your Access</div>
-            <div className="text-3xl font-bold text-purple-600 mt-2">Full</div>
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Your Access</div>
+            <div className="text-3xl font-bold text-gray-900 mt-2">Full</div>
           </div>
         </div>
       </div>

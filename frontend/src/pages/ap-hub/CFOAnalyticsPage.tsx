@@ -53,7 +53,7 @@ export const CFOAnalyticsPage: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
       </div>
     );
   }
@@ -73,50 +73,50 @@ export const CFOAnalyticsPage: React.FC = () => {
       title: 'Committed Outflow',
       value: formatCurrency(analytics.committedOutflow),
       subtitle: 'Next 30 days',
-      color: 'text-green-700',
-      bgColor: 'bg-green-100',
+      color: 'text-indigo-600',
+      bgColor: 'bg-indigo-50',
     },
     {
       title: 'Pipeline Liability',
       value: formatCurrency(analytics.pipelineLiability),
       subtitle: 'Total unbilled + open',
-      color: 'text-orange-700',
-      bgColor: 'bg-orange-100',
+      color: 'text-amber-600',
+      bgColor: 'bg-amber-50',
     },
     {
       title: 'Est. DPO',
       value: `${analytics.dpo} days`,
       subtitle: 'Days payable outstanding',
-      color: 'text-blue-700',
-      bgColor: 'bg-blue-100',
+      color: 'text-indigo-600',
+      bgColor: 'bg-indigo-50',
     },
     {
       title: 'ITC At Risk',
       value: formatCurrency(analytics.itcAtRisk),
       subtitle: 'Missing IRN / non-compliant',
-      color: 'text-red-700',
-      bgColor: 'bg-red-100',
+      color: 'text-rose-600',
+      bgColor: 'bg-rose-50',
     },
     {
       title: 'MSME Exposure',
       value: formatCurrency(analytics.msmeExposure),
       subtitle: 'Outstanding > 45 days',
-      color: 'text-amber-700',
-      bgColor: 'bg-amber-100',
+      color: 'text-amber-600',
+      bgColor: 'bg-amber-50',
     },
     {
       title: 'Capex Share',
       value: `${analytics.capexShare}%`,
       subtitle: 'Of total AP value',
-      color: 'text-purple-700',
-      bgColor: 'bg-purple-100',
+      color: 'text-indigo-600',
+      bgColor: 'bg-indigo-50',
     },
     {
       title: 'Top-5 Vendor Share',
       value: `${analytics.top5VendorShare}%`,
       subtitle: 'Concentration risk',
-      color: 'text-teal-700',
-      bgColor: 'bg-teal-100',
+      color: 'text-indigo-600',
+      bgColor: 'bg-indigo-50',
     },
     {
       title: 'Exception Rate',
@@ -132,7 +132,7 @@ export const CFOAnalyticsPage: React.FC = () => {
     : 1;
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6 space-y-6 bg-gray-50 min-h-screen">
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold text-gray-900">CFO Analytics</h1>
@@ -140,26 +140,26 @@ export const CFOAnalyticsPage: React.FC = () => {
       </div>
 
       {/* Banner */}
-      <div className="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg shadow-lg p-6 text-white">
+      <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <h2 className="text-xl font-bold mb-2 flex items-center gap-2">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <h2 className="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+              <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
               CFO Cockpit
             </h2>
-            <p className="text-sm opacity-90 mb-4">
+            <p className="text-sm text-gray-600 mb-4">
               Real-time view of AP obligations, vendor concentration, compliance risk, and MSME payment discipline.
               {analytics.totalInvoices} invoices totaling {formatCurrency(analytics.totalAmount)}
             </p>
-            <div className="flex items-center gap-4 text-xs">
+            <div className="flex items-center gap-4 text-xs text-gray-500">
               <div className="flex items-center gap-1">
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
                 <span>Live data</span>
               </div>
-              <span className="opacity-75">Updated: Just now</span>
-              <span className="opacity-75">Avg Age: {analytics.avgInvoiceAge} days</span>
+              <span>Updated: Just now</span>
+              <span>Avg Age: {analytics.avgInvoiceAge} days</span>
             </div>
           </div>
         </div>
@@ -168,7 +168,7 @@ export const CFOAnalyticsPage: React.FC = () => {
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {kpiCards.map((kpi, idx) => (
-          <div key={idx} className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+          <div key={idx} className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 hover:shadow-md transition-shadow">
             <div className={`${kpi.bgColor} w-12 h-12 rounded-lg flex items-center justify-center mb-4`}>
               <svg className={`w-6 h-6 ${kpi.color}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -184,9 +184,9 @@ export const CFOAnalyticsPage: React.FC = () => {
       {/* Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Supplier Concentration */}
-        <div className="bg-white rounded-lg shadow-lg p-6">
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
           <h2 className="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
-            <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
             Top Vendors
@@ -207,7 +207,7 @@ export const CFOAnalyticsPage: React.FC = () => {
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
                     <div
-                      className="bg-purple-600 h-2 rounded-full transition-all"
+                      className="bg-indigo-500 h-2 rounded-full transition-all"
                       style={{ width: `${(vendor.amount / maxVendorAmount) * 100}%` }}
                     ></div>
                   </div>
@@ -218,9 +218,9 @@ export const CFOAnalyticsPage: React.FC = () => {
         </div>
 
         {/* Aging Analysis */}
-        <div className="bg-white rounded-lg shadow-lg p-6">
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
           <h2 className="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
-            <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             Aging Analysis
@@ -252,9 +252,9 @@ export const CFOAnalyticsPage: React.FC = () => {
         </div>
 
         {/* Category Breakdown */}
-        <div className="bg-white rounded-lg shadow-lg p-6 lg:col-span-2">
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 lg:col-span-2">
           <h2 className="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
-            <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
             </svg>
             Category Breakdown
@@ -273,7 +273,7 @@ export const CFOAnalyticsPage: React.FC = () => {
                   <div className="text-lg font-bold text-gray-900">{formatCurrency(cat.amount)}</div>
                   <div className="w-full bg-gray-200 rounded-full h-1 mt-2">
                     <div
-                      className="bg-green-600 h-1 rounded-full transition-all"
+                      className="bg-indigo-500 h-1 rounded-full transition-all"
                       style={{ width: `${cat.percentage}%` }}
                     ></div>
                   </div>
@@ -288,7 +288,7 @@ export const CFOAnalyticsPage: React.FC = () => {
       <div className="flex justify-center">
         <button
           onClick={fetchAnalytics}
-          className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-semibold flex items-center gap-2"
+          className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-semibold flex items-center gap-2"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />

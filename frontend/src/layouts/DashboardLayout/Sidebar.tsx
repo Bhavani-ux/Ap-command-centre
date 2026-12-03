@@ -19,21 +19,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     return location.pathname === path || location.pathname.startsWith(path + '/');
   };
 
-  const getCardColor = (index: number) => {
-    const colors = [
-      'from-purple-500 to-purple-600',
-      'from-blue-500 to-blue-600',
-      'from-green-500 to-green-600',
-      'from-orange-500 to-orange-600',
-      'from-pink-500 to-pink-600',
-      'from-indigo-500 to-indigo-600',
-      'from-cyan-500 to-cyan-600',
-      'from-yellow-500 to-yellow-600',
-      'from-red-500 to-red-600',
-    ];
-    return colors[index % colors.length];
-  };
-
   if (!userRoleConfig || accessibleTabs.length === 0) {
     return (
       <>
@@ -65,26 +50,26 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
 
       {/* Sidebar */}
       <div
-        className={`fixed inset-y-0 left-0 z-30 bg-gradient-to-br from-gray-50 to-gray-100 shadow-xl transform transition-all duration-300 ease-in-out ${
+        className={`fixed inset-y-0 left-0 z-30 bg-white border-r border-gray-200 shadow-sm transform transition-all duration-300 ease-in-out ${
           isOpen ? 'w-72 translate-x-0' : 'w-20 -translate-x-full lg:translate-x-0'
         }`}
       >
         <div className="flex flex-col h-full">
           {/* Logo & Role Badge */}
-          <div className="p-4 bg-gradient-to-r from-purple-600 to-indigo-600">
+          <div className="p-4 bg-indigo-700">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-lg">
-                  <span className="text-purple-600 font-bold text-lg">A</span>
+                <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                  <span className="text-indigo-700 font-bold text-lg">A</span>
                 </div>
                 {isOpen && <span className="text-white text-lg font-bold">Asianet AP</span>}
               </div>
             </div>
             {isOpen && (
-              <div className="bg-white/20 backdrop-blur-sm rounded-lg p-2 mt-2">
-                <p className="text-xs text-purple-100 font-medium">{userRoleConfig.name}</p>
+              <div className="bg-white/10 rounded-lg p-2 mt-2">
+                <p className="text-xs text-indigo-100 font-medium">{userRoleConfig.name}</p>
                 {userRoleConfig.description && (
-                  <p className="text-xs text-purple-200 mt-0.5">{userRoleConfig.description}</p>
+                  <p className="text-xs text-indigo-200 mt-0.5">{userRoleConfig.description}</p>
                 )}
               </div>
             )}
@@ -93,7 +78,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           {/* User info */}
           <div className="p-4 border-b border-gray-200">
             <div className="flex items-center space-x-3">
-              <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${userRoleConfig.color || 'bg-blue-500'} flex items-center justify-center text-white font-bold shadow-md`}>
+              <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold">
                 {userRoleConfig.icon || `${user?.firstName?.[0]}${user?.lastName?.[0]}`}
               </div>
               {isOpen && (
@@ -107,37 +92,23 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          {/* Card-based Navigation */}
-          <nav className="flex-1 p-3 space-y-2 overflow-y-auto">
+          {/* Navigation */}
+          <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
             {isOpen ? (
-              // Expanded: Show card view
-              <div className="grid grid-cols-1 gap-2">
-                {accessibleTabs.map((tab, index) => (
+              // Expanded: Show list view
+              <div className="flex flex-col gap-1">
+                {accessibleTabs.map((tab) => (
                   <Link
                     key={tab.path}
                     to={tab.path}
-                    className={`group relative overflow-hidden rounded-xl shadow-md transition-all duration-200 ${
+                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors duration-150 ${
                       isActive(tab.path)
-                        ? 'ring-2 ring-purple-500 shadow-lg scale-[1.02]'
-                        : 'hover:shadow-lg hover:scale-[1.02]'
+                        ? 'bg-indigo-50 text-indigo-700 border-l-4 border-indigo-600 font-semibold'
+                        : 'text-gray-700 hover:bg-gray-50 border-l-4 border-transparent'
                     }`}
                   >
-                    <div className={`bg-gradient-to-br ${getCardColor(index)} p-4 text-white relative`}>
-                      <div className="absolute top-0 right-0 opacity-20 text-6xl">
-                        {tab.icon}
-                      </div>
-                      <div className="relative z-10">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-2xl">{tab.icon}</span>
-                          {isActive(tab.path) && (
-                            <span className="ml-auto text-xs bg-white/30 backdrop-blur-sm px-2 py-0.5 rounded-full font-medium">
-                              Active
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="font-bold text-sm leading-tight">{tab.name}</h3>
-                      </div>
-                    </div>
+                    <span className="text-xl">{tab.icon}</span>
+                    <span className="text-sm leading-tight">{tab.name}</span>
                   </Link>
                 ))}
               </div>
@@ -148,10 +119,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                   <Link
                     key={tab.path}
                     to={tab.path}
-                    className={`w-12 h-12 flex items-center justify-center rounded-xl transition-all duration-200 ${
+                    className={`w-12 h-12 flex items-center justify-center rounded-lg transition-colors duration-150 ${
                       isActive(tab.path)
-                        ? 'bg-purple-500 text-white shadow-lg scale-110'
-                        : 'bg-white text-gray-700 hover:bg-purple-50 hover:scale-105'
+                        ? 'bg-indigo-50 text-indigo-700'
+                        : 'bg-white text-gray-700 hover:bg-gray-50'
                     }`}
                     title={tab.name}
                   >
@@ -169,7 +140,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 localStorage.clear();
                 window.location.href = '/login';
               }}
-              className="flex items-center justify-center w-full px-3 py-2.5 text-sm font-medium text-gray-700 bg-white rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors shadow-sm"
+              className="flex items-center justify-center w-full px-3 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:text-rose-600 hover:border-rose-300 transition-colors"
             >
               <span className="text-xl">🚪</span>
               {isOpen && <span className="ml-2">Logout</span>}

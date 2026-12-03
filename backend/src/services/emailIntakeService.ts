@@ -89,9 +89,15 @@ export class EmailIntakeService {
   /**
    * STAGE 2: OCR - Extract text from PDF
    */
-  async extractTextFromPDF(pdfPath: string): Promise<string> {
+  async extractTextFromPDF(pdfPath: string, fallbackText?: string): Promise<string> {
     // For now, simulate OCR extraction
     // In production, use: Tesseract, Google Vision API, or AWS Textract
+
+    // No real attachment to OCR in demo mode — use the source email body as the
+    // "extracted text" so different emails actually yield different invoice data.
+    if (fallbackText && fallbackText.trim().length > 0) {
+      return fallbackText;
+    }
 
     // Mock extracted text based on common invoice patterns
     const mockExtractedText = `
@@ -137,8 +143,16 @@ export class EmailIntakeService {
     const amountMatch = text.match(/Total[:\s]+Rs\.?\s*([\d,]+(?:\.\d{2})?)/i);
     const amount = amountMatch ? parseFloat(amountMatch[1].replace(/,/g, '')) : 0;
 
-    const dateMatch = text.match(/Date[:\s]+(\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4})/i);
-    const date = dateMatch ? new Date(dateMatch[1]) : new Date();
+    const dateMatch = text.match(/Date[:\s]+(\d{1,2})[-\/](\d{1,2})[-\/](\d{2,4})/i);
+    let date = new Date();
+    if (dateMatch) {
+      const day = parseInt(dateMatch[1], 10);
+      const month = parseInt(dateMatch[2], 10);
+      let year = parseInt(dateMatch[3], 10);
+      if (year < 100) year += 2000;
+      const parsed = new Date(year, month - 1, day);
+      if (!isNaN(parsed.getTime())) date = parsed;
+    }
 
     // Confidence based on how many fields we extracted
     let confidence = 0;
@@ -287,7 +301,7 @@ export class EmailIntakeService {
 
       // Stage 2: OCR
       logs.push('[OCR] Extracting text from PDF...');
-      const extractedText = await this.extractTextFromPDF('mock.pdf');
+      const extractedText = await this.extractTextFromPDF('mock.pdf', email.body || undefined);
       logs.push(`[OCR] ✓ Text extracted (${extractedText.length} chars)`);
 
       // Stage 3: AI Extraction

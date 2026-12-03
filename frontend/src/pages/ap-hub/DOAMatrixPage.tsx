@@ -125,13 +125,13 @@ export const DOAMatrixPage: React.FC = () => {
 
   const getLevelColor = (level: number) => {
     const colors: Record<number, string> = {
-      1: 'bg-green-500',
-      2: 'bg-blue-500',
-      3: 'bg-purple-500',
-      4: 'bg-orange-500',
-      5: 'bg-red-500',
+      1: 'bg-emerald-500',
+      2: 'bg-indigo-500',
+      3: 'bg-indigo-600',
+      4: 'bg-amber-500',
+      5: 'bg-rose-500',
     };
-    return colors[level] || 'bg-gray-500';
+    return colors[level] || 'bg-slate-400';
   };
 
   const formatCurrency = (amount: number) => {
@@ -146,7 +146,7 @@ export const DOAMatrixPage: React.FC = () => {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6 space-y-6 bg-gray-50 min-h-screen">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">DOA Matrix</h1>
@@ -156,7 +156,7 @@ export const DOAMatrixPage: React.FC = () => {
           <button
             onClick={handleReassignAll}
             disabled={reassigning}
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold flex items-center gap-2 disabled:opacity-50"
+            className="px-6 py-3 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-semibold flex items-center gap-2 disabled:opacity-50"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -165,7 +165,7 @@ export const DOAMatrixPage: React.FC = () => {
           </button>
           <button
             onClick={startAddNew}
-            className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-semibold flex items-center gap-2"
+            className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-semibold flex items-center gap-2"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -177,7 +177,7 @@ export const DOAMatrixPage: React.FC = () => {
 
       {/* Add/Edit Form */}
       {(isAddingNew || editingRule) && (
-        <div className="bg-white rounded-lg shadow-lg p-6 border-2 border-purple-500">
+        <div className="bg-white rounded-xl shadow-sm p-6 border-2 border-indigo-200">
           <h2 className="text-xl font-bold text-gray-900 mb-4">
             {editingRule ? 'Edit DOA Band' : 'Add New DOA Band'}
           </h2>
@@ -188,7 +188,7 @@ export const DOAMatrixPage: React.FC = () => {
                 type="number"
                 value={formData.level}
                 onChange={(e) => setFormData({ ...formData, level: parseInt(e.target.value) })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
                 min="1"
                 max="10"
               />
@@ -201,7 +201,7 @@ export const DOAMatrixPage: React.FC = () => {
                 value={formData.roleName}
                 onChange={(e) => setFormData({ ...formData, roleName: e.target.value })}
                 placeholder="e.g., Branch Manager"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
               />
             </div>
 
@@ -211,7 +211,7 @@ export const DOAMatrixPage: React.FC = () => {
                 type="number"
                 value={formData.minAmount}
                 onChange={(e) => setFormData({ ...formData, minAmount: parseInt(e.target.value) })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
                 min="0"
               />
             </div>
@@ -222,7 +222,7 @@ export const DOAMatrixPage: React.FC = () => {
                 type="number"
                 value={formData.maxAmount}
                 onChange={(e) => setFormData({ ...formData, maxAmount: parseInt(e.target.value) })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
                 min="0"
               />
             </div>
@@ -232,7 +232,7 @@ export const DOAMatrixPage: React.FC = () => {
               <select
                 value={formData.roleCode}
                 onChange={(e) => setFormData({ ...formData, roleCode: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
               >
                 <option value="BRANCH_MANAGER">Branch Manager</option>
                 <option value="FUNCTIONAL_HEAD">Functional Head</option>
@@ -248,7 +248,7 @@ export const DOAMatrixPage: React.FC = () => {
                   type="checkbox"
                   checked={formData.autoApprove}
                   onChange={(e) => setFormData({ ...formData, autoApprove: e.target.checked })}
-                  className="w-5 h-5 text-purple-600 rounded focus:ring-2 focus:ring-purple-500"
+                  className="w-5 h-5 text-indigo-600 rounded focus:ring-2 focus:ring-indigo-500"
                 />
                 <span className="text-sm font-semibold text-gray-700">Auto-approve within band</span>
               </label>
@@ -258,7 +258,7 @@ export const DOAMatrixPage: React.FC = () => {
           <div className="flex gap-3 mt-6">
             <button
               onClick={handleSave}
-              className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold"
+              className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-semibold"
             >
               Save
             </button>
@@ -273,9 +273,9 @@ export const DOAMatrixPage: React.FC = () => {
       )}
 
       {/* DOA Bands List */}
-      <div className="bg-purple-50 border border-purple-200 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-purple-900 mb-6 flex items-center gap-2">
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+        <h2 className="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+          <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
           Approval Bands
@@ -283,7 +283,7 @@ export const DOAMatrixPage: React.FC = () => {
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
           </div>
         ) : doaRules.length === 0 ? (
           <div className="text-center py-12 text-gray-500">
@@ -294,7 +294,7 @@ export const DOAMatrixPage: React.FC = () => {
             {doaRules.map((rule) => (
               <div
                 key={rule.id}
-                className="bg-white rounded-lg p-6 shadow hover:shadow-lg transition-shadow"
+                className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex items-center gap-4">
                   <div className={`${getLevelColor(rule.level)} w-16 h-16 rounded-lg flex items-center justify-center flex-shrink-0`}>
@@ -307,20 +307,20 @@ export const DOAMatrixPage: React.FC = () => {
                     <p className="text-sm text-gray-600 mt-1">
                       {rule.roleName || rule.roleCode}
                       {rule.autoApprove && (
-                        <span className="ml-2 px-2 py-1 text-xs bg-green-100 text-green-800 rounded">Auto-approve</span>
+                        <span className="ml-2 px-2 py-1 text-xs bg-emerald-50 text-emerald-700 rounded">Auto-approve</span>
                       )}
                     </p>
                   </div>
                   <div className="flex gap-2">
                     <button
                       onClick={() => startEdit(rule)}
-                      className="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 font-semibold text-sm"
+                      className="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg hover:bg-indigo-100 font-semibold text-sm"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(rule.id)}
-                      className="px-4 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 font-semibold text-sm"
+                      className="px-4 py-2 bg-rose-50 text-rose-700 rounded-lg hover:bg-rose-100 font-semibold text-sm"
                     >
                       Delete
                     </button>
@@ -333,8 +333,8 @@ export const DOAMatrixPage: React.FC = () => {
       </div>
 
       {/* Info Box */}
-      <div className="bg-cyan-50 border border-cyan-200 rounded-lg p-6">
-        <p className="text-sm text-cyan-900 flex items-start gap-2">
+      <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-6">
+        <p className="text-sm text-indigo-900 flex items-start gap-2">
           <svg className="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>

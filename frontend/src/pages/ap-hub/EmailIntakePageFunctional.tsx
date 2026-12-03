@@ -122,7 +122,7 @@ export const EmailIntakePageFunctional: React.FC = () => {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6 space-y-6 bg-gray-50 min-h-screen">
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold text-gray-900">Email Intake</h1>
@@ -135,8 +135,8 @@ export const EmailIntakePageFunctional: React.FC = () => {
         <div className="lg:col-span-2 bg-white rounded-lg shadow">
           <div className="p-6 border-b">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-purple-100 rounded flex items-center justify-center">
-                <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-8 h-8 bg-indigo-50 rounded flex items-center justify-center">
+                <svg className="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
@@ -148,7 +148,7 @@ export const EmailIntakePageFunctional: React.FC = () => {
 
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
             </div>
           ) : (
             <div className="divide-y max-h-[500px] overflow-y-auto">
@@ -156,19 +156,19 @@ export const EmailIntakePageFunctional: React.FC = () => {
                 <div
                   key={email.id}
                   className={`p-6 hover:bg-gray-50 transition-colors cursor-pointer ${
-                    email.isSuspicious ? 'bg-red-50' : ''
-                  } ${selectedEmail === email.id ? 'bg-blue-50 border-l-4 border-blue-600' : ''}`}
+                    email.isSuspicious ? 'bg-rose-50' : ''
+                  } ${selectedEmail === email.id ? 'bg-indigo-50 border-l-4 border-indigo-600' : ''}`}
                   onClick={() => setSelectedEmail(email.id)}
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex items-start gap-4 flex-1">
-                      <div className="w-10 h-10 bg-blue-100 rounded flex items-center justify-center flex-shrink-0">
+                      <div className="w-10 h-10 bg-indigo-50 rounded flex items-center justify-center flex-shrink-0">
                         {email.isSuspicious ? (
-                          <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg className="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                           </svg>
                         ) : (
-                          <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                           </svg>
                         )}
@@ -179,7 +179,7 @@ export const EmailIntakePageFunctional: React.FC = () => {
                           {email.from} · {getPDFName(email.subject)}
                         </p>
                         {email.isSuspicious && email.suspicionReasons && (
-                          <p className="text-xs text-red-600 mt-1">⚠ {email.suspicionReasons[0]}</p>
+                          <p className="text-xs text-rose-600 mt-1">⚠ {email.suspicionReasons[0]}</p>
                         )}
                       </div>
                     </div>
@@ -192,7 +192,7 @@ export const EmailIntakePageFunctional: React.FC = () => {
                             processEmail(email.id);
                           }}
                           disabled={processing}
-                          className="text-xs text-blue-600 hover:text-blue-800 font-medium disabled:opacity-50"
+                          className="text-xs text-indigo-600 hover:text-indigo-800 font-medium disabled:opacity-50"
                         >
                           Process Now
                         </button>
@@ -209,7 +209,7 @@ export const EmailIntakePageFunctional: React.FC = () => {
             <button
               onClick={processAllEmails}
               disabled={processing || emails.length === 0}
-              className="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 font-semibold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 font-semibold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -222,7 +222,7 @@ export const EmailIntakePageFunctional: React.FC = () => {
         {/* Pipeline Log */}
         <div className="bg-gray-900 rounded-lg shadow p-6">
           <div className="flex items-center gap-2 mb-4">
-            <div className={`w-8 h-8 rounded flex items-center justify-center ${processing ? 'bg-yellow-500 animate-pulse' : 'bg-green-500'}`}>
+            <div className={`w-8 h-8 rounded flex items-center justify-center ${processing ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'}`}>
               <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>

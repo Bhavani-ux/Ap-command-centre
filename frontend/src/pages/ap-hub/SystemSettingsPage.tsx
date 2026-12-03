@@ -194,13 +194,13 @@ export const SystemSettingsPage: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
       </div>
     );
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6 space-y-6 bg-gray-50 min-h-screen">
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold text-gray-900">System Settings</h1>
@@ -208,17 +208,17 @@ export const SystemSettingsPage: React.FC = () => {
       </div>
 
       {/* Info Banner */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+      <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-6">
         <div className="flex items-start gap-3">
-          <svg className="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-6 h-6 text-indigo-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <div>
-            <h3 className="text-sm font-semibold text-blue-900 mb-1">What's Required?</h3>
-            <p className="text-sm text-blue-800 mb-2">
+            <h3 className="text-sm font-semibold text-indigo-900 mb-1">What's Required?</h3>
+            <p className="text-sm text-indigo-800 mb-2">
               <strong>Email Intake:</strong> Only IMAP credentials are required to receive invoices. SMTP is optional (only needed if you want to send automated acknowledgements to vendors).
             </p>
-            <p className="text-sm text-blue-800">
+            <p className="text-sm text-indigo-800">
               <strong>Azure AD:</strong> Optional integration for importing users from Microsoft Active Directory.
             </p>
           </div>
@@ -238,11 +238,11 @@ export const SystemSettingsPage: React.FC = () => {
       </div>
 
       {/* Azure AD Integration */}
-      <div className="bg-white rounded-lg shadow-lg p-6">
+      <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <div className="bg-blue-100 p-3 rounded-lg">
-              <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="bg-indigo-50 p-3 rounded-lg">
+              <svg className="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
             </div>
@@ -259,7 +259,7 @@ export const SystemSettingsPage: React.FC = () => {
                 ...settings,
                 azureAd: { ...settings.azureAd, enabled: e.target.checked },
               })}
-              className="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+              className="w-5 h-5 text-indigo-600 rounded focus:ring-2 focus:ring-indigo-500"
             />
             <span className="text-sm font-semibold text-gray-700">Enabled</span>
           </label>
@@ -276,7 +276,7 @@ export const SystemSettingsPage: React.FC = () => {
                 azureAd: { ...settings.azureAd, tenantId: e.target.value },
               })}
               placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
@@ -290,7 +290,7 @@ export const SystemSettingsPage: React.FC = () => {
                 azureAd: { ...settings.azureAd, clientId: e.target.value },
               })}
               placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
@@ -305,7 +305,7 @@ export const SystemSettingsPage: React.FC = () => {
                   azureAd: { ...settings.azureAd, clientSecret: e.target.value },
                 })}
                 placeholder="Enter client secret"
-                className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
               />
               <button
                 type="button"
@@ -331,7 +331,7 @@ export const SystemSettingsPage: React.FC = () => {
           <button
             onClick={handleSaveAzureAd}
             disabled={saving}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold disabled:opacity-50 flex items-center gap-2"
+            className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-semibold disabled:opacity-50 flex items-center gap-2"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -352,11 +352,11 @@ export const SystemSettingsPage: React.FC = () => {
       </div>
 
       {/* Email Intake Configuration */}
-      <div className="bg-white rounded-lg shadow-lg p-6">
+      <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <div className="bg-green-100 p-3 rounded-lg">
-              <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="bg-emerald-50 p-3 rounded-lg">
+              <svg className="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             </div>
@@ -373,7 +373,7 @@ export const SystemSettingsPage: React.FC = () => {
                 ...settings,
                 emailIntake: { ...settings.emailIntake, enabled: e.target.checked },
               })}
-              className="w-5 h-5 text-green-600 rounded focus:ring-2 focus:ring-green-500"
+              className="w-5 h-5 text-emerald-600 rounded focus:ring-2 focus:ring-emerald-500"
             />
             <span className="text-sm font-semibold text-gray-700">Enabled</span>
           </label>
@@ -382,7 +382,7 @@ export const SystemSettingsPage: React.FC = () => {
         {/* Email Address */}
         <div className="mb-6">
           <label className="block text-sm font-semibold text-gray-700 mb-2">
-            Intake Email Address <span className="text-red-500">*</span>
+            Intake Email Address <span className="text-rose-500">*</span>
           </label>
           <input
             type="email"
@@ -392,7 +392,7 @@ export const SystemSettingsPage: React.FC = () => {
               emailIntake: { ...settings.emailIntake, email: e.target.value },
             })}
             placeholder="invoices@cable.kerala.in"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
           />
           <p className="text-xs text-gray-500 mt-1">Vendors will send invoices to this email address</p>
         </div>
@@ -401,12 +401,12 @@ export const SystemSettingsPage: React.FC = () => {
         <div className="mb-6">
           <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
             IMAP (Incoming Mail)
-            <span className="text-xs font-normal text-red-600 bg-red-50 px-2 py-1 rounded">Required</span>
+            <span className="text-xs font-normal text-rose-700 bg-rose-50 px-2 py-1 rounded">Required</span>
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
-                IMAP Host <span className="text-red-500">*</span>
+                IMAP Host <span className="text-rose-500">*</span>
               </label>
               <input
                 type="text"
@@ -416,13 +416,13 @@ export const SystemSettingsPage: React.FC = () => {
                   emailIntake: { ...settings.emailIntake, imapHost: e.target.value },
                 })}
                 placeholder="imap.gmail.com"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
-                IMAP Port <span className="text-red-500">*</span>
+                IMAP Port <span className="text-rose-500">*</span>
               </label>
               <input
                 type="text"
@@ -432,13 +432,13 @@ export const SystemSettingsPage: React.FC = () => {
                   emailIntake: { ...settings.emailIntake, imapPort: e.target.value },
                 })}
                 placeholder="993"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
-                IMAP Username <span className="text-red-500">*</span>
+                IMAP Username <span className="text-rose-500">*</span>
               </label>
               <input
                 type="text"
@@ -448,13 +448,13 @@ export const SystemSettingsPage: React.FC = () => {
                   emailIntake: { ...settings.emailIntake, imapUser: e.target.value },
                 })}
                 placeholder="invoices@cable.kerala.in"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
-                IMAP Password <span className="text-red-500">*</span>
+                IMAP Password <span className="text-rose-500">*</span>
               </label>
               <div className="relative">
                 <input
@@ -465,7 +465,7 @@ export const SystemSettingsPage: React.FC = () => {
                     emailIntake: { ...settings.emailIntake, imapPassword: e.target.value },
                   })}
                   placeholder="Enter password"
-                  className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                  className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
                 />
                 <button
                   type="button"
@@ -505,7 +505,7 @@ export const SystemSettingsPage: React.FC = () => {
                   emailIntake: { ...settings.emailIntake, smtpHost: e.target.value },
                 })}
                 placeholder="smtp.gmail.com"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
@@ -519,7 +519,7 @@ export const SystemSettingsPage: React.FC = () => {
                   emailIntake: { ...settings.emailIntake, smtpPort: e.target.value },
                 })}
                 placeholder="587"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
@@ -533,7 +533,7 @@ export const SystemSettingsPage: React.FC = () => {
                   emailIntake: { ...settings.emailIntake, smtpUser: e.target.value },
                 })}
                 placeholder="invoices@cable.kerala.in"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
@@ -548,7 +548,7 @@ export const SystemSettingsPage: React.FC = () => {
                     emailIntake: { ...settings.emailIntake, smtpPassword: e.target.value },
                   })}
                   placeholder="Enter password"
-                  className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+                  className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
                 />
                 <button
                   type="button"
@@ -575,7 +575,7 @@ export const SystemSettingsPage: React.FC = () => {
           <button
             onClick={handleSaveEmailIntake}
             disabled={saving}
-            className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold disabled:opacity-50 flex items-center gap-2"
+            className="px-6 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-semibold disabled:opacity-50 flex items-center gap-2"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />

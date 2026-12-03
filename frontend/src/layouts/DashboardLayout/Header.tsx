@@ -55,7 +55,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           {/* User menu */}
           <div className="relative">
             <button className="flex items-center space-x-3 text-sm focus:outline-none">
-              <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold">
+              <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-semibold">
                 {user?.firstName?.[0]}
                 {user?.lastName?.[0]}
               </div>
@@ -68,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           {/* Logout */}
           <button
             onClick={logout}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 hover:text-rose-600 hover:border-rose-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
           >
             Logout
           </button>
